@@ -93,7 +93,7 @@ export default function Spannenband({
       style={`--accent: ${accent}`}
       aria-label={
         ohneMitte
-          ? `${label}: ${format(min)} bis ${format(max)}; einen mittleren Wert nennt die Gebührenordnung nicht`
+          ? `${label}: ${format(min)} bis ${format(max)}; ohne ausgewiesenen Mittelwert`
           : kennzahl === 'durchschnitt'
             ? `${label}: ${format(typ)} im Durchschnitt`
             : exact

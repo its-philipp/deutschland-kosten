@@ -1,3 +1,4 @@
+import { projekte } from './projekte';
 import type { Amount, TopicConfig } from './types';
 import { ausweisPass } from './ausweis-pass';
 import { notarGrundbuch } from './notar-grundbuch';
@@ -27,6 +28,7 @@ export const TOPICS: TopicConfig[] = [
   scheidung,
   stromkosten,
   gaskosten,
+  ...projekte,
 ];
 
 /**

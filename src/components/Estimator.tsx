@@ -32,6 +32,7 @@ interface Props {
 }
 
 export default function Estimator({ config }: Props) {
+  const [angebot, setAngebot] = useState("");
   const [selection, setSelection] = useState(() => defaultSelection(config));
   const [inputs, setInputs] = useState(() => defaultInputs(config));
 
@@ -297,6 +298,22 @@ export default function Estimator({ config }: Props) {
         )}
       </div>
 
+      {config.angebotsvergleich && (
+        <div class="mt-6 border-t border-rule pt-5">
+          <label for="angebot" class="block font-display font-bold">Eigenes Angebot vergleichen</label>
+          <p class="mt-1 text-sm">Gesamtpreis für denselben Umfang vor Zuschüssen in Euro</p>
+          <input type="number" id="angebot" min="0" step="0.01" inputMode="decimal"
+            class="my-2 w-40 rounded border border-ink p-2" value={angebot}
+            onInput={e => setAngebot(e.currentTarget.value)} />
+          <output for="angebot" class="block text-sm" aria-live="polite">
+            {!angebot ? 'Optional. Die Eingabe bleibt auf Ihrem Gerät.'
+              : !(+angebot > 0) ? 'Bitte einen positiven Preis eingeben.'
+              : +angebot < total.min ? euroExact(total.min - Number(angebot)) + ' unter der Spanne. Prüfen Sie, ob Leistungen fehlen.'
+              : +angebot > total.max ? euroExact(Number(angebot) - total.max) + ' über der Spanne. Fragen Sie nach den Mehrkosten.'
+              : 'Das Angebot liegt innerhalb der Spanne. Vergleichen Sie auch die enthaltenen Leistungen.'}
+          </output>
+        </div>
+      )}
       {config.assumptions.length > 0 && (
         <div class="mt-7 border-t border-rule pt-4">
           <h2 class="font-display text-sm font-bold tracking-wide uppercase">

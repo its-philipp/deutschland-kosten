@@ -245,6 +245,7 @@ export interface EstimatorGroup {
 }
 
 export interface TopicConfig {
+  angebotsvergleich?: boolean;
   slug: string;
   vertical: VerticalSlug;
   /** The H1, phrased as the question people actually type. */
